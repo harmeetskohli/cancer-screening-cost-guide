@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancer Screening Tests — Cost &amp; Value: India vs USA vs Canada</title>
+<style>
+  :root{
+    --india:#1f9d55; --usa:#2b6cb0; --canada:#d64545;
+    --ink:#1f2733; --muted:#5b6675; --line:#e3e8ef; --card:#fff; --bg:#f5f7fa;
+    --gold:#b9881f; --gold-bg:#fdf6e3; --green-bg:#e9f9f0; --red-bg:#fdecec; --amber-bg:#fff6e5;
+    --once:#6b46c1; --once-bg:#efe7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 80px}
+  header.hero{background:linear-gradient(135deg,#143b6b,#2b6cb0 55%,#3a9d8f);color:#fff;
+    padding:34px 28px;border-radius:0 0 22px 22px;margin-bottom:22px}
+  .hero h1{margin:0 0 8px;font-size:27px}
+  .hero p{margin:3px 0;font-size:14px;opacity:.95}
+  .fx{display:inline-flex;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .fx span{background:rgba(255,255,255,.15);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  h2{font-size:21px;margin:32px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h3{font-size:17px;margin:0 0 8px}
+  p,li{font-size:15px}
+  .lead{color:var(--muted);font-size:15.5px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;
+    box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  .intro p{margin:0 0 8px} .intro p:last-child{margin-bottom:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;
+    box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef2f7;font-size:12.5px}
+  tr:last-child td{border-bottom:none}
+  .test-name{font-weight:700;font-size:14px}
+  .loc{font-weight:700;font-size:13px}
+  .inr{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+  .india{color:var(--india)} .usa{color:var(--usa)} .canada{color:var(--canada)}
+  .win{background:var(--gold-bg)}
+  .winner-cell{font-weight:700}
+  .cur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  .once{display:inline-block;background:var(--once-bg);color:var(--once);font-size:11px;font-weight:800;
+    padding:2px 8px;border-radius:999px;letter-spacing:.3px}
+  .yr{display:inline-block;background:var(--green-bg);color:var(--india);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .opt{display:inline-block;background:var(--amber-bg);color:#b06f00;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .few{display:inline-block;background:#eaf2fb;color:var(--usa);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+  @media(max-width:760px){.summary-grid{grid-template-columns:1fr}}
+  .flag{border-radius:14px;padding:18px;color:#fff}
+  .flag h3{margin:0 0 6px;font-size:17px;color:#fff} .flag p{margin:0;font-size:13.5px;opacity:.95}
+  .flag.in{background:linear-gradient(135deg,#1f9d55,#157a41)}
+  .flag.us{background:linear-gradient(135deg,#2b6cb0,#1d4e80)}
+  .flag.ca{background:linear-gradient(135deg,#d64545,#a83232)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr}}
+  .box{border-radius:12px;padding:16px 18px}
+  .box.good{background:var(--green-bg);border:1px solid #cdebd9}
+  .box.bad{background:var(--red-bg);border:1px solid #f4d2d2}
+  .box h3{font-size:16px} .box ul{margin:6px 0 0;padding-left:18px} .box li{margin:5px 0;font-size:14px}
+  .dodont{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:760px){.dodont{grid-template-columns:1fr}}
+  .dd{border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+  .dd.do{background:var(--green-bg);border-color:#cdebd9}
+  .dd.maybe{background:var(--amber-bg);border-color:#f4e2bf}
+  .dd.avoid{background:var(--red-bg);border-color:#f4d2d2}
+  .dd h3{font-size:15px;margin:0 0 6px} .dd ul{margin:0;padding-left:17px} .dd li{margin:4px 0;font-size:13.5px}
+  .note{background:#fffdf5;border:1px dashed var(--gold);border-radius:10px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+  .big{font-size:18px;font-weight:700}
+  a{color:var(--usa)}
+  .total-box{background:linear-gradient(135deg,#143b6b,#2b6cb0);color:#fff;border-radius:16px;padding:22px 24px;margin:14px 0}
+  .total-box h3{color:#fff;margin:0 0 12px}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:14.5px}
+  .total-row:last-of-type{border-bottom:none}
+  .total-row .amt{font-weight:800;font-size:18px;white-space:nowrap}
+  .total-row small{opacity:.85;font-size:12px;display:block}
+  .disclaimer{margin-top:32px;padding:16px;background:#eef2f7;border-radius:12px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🛡️ Cancer Screening Tests — Cost &amp; Value Guide</h1>
+  <p>For men: <b>what to do, how often, what to skip, and where it's cheapest</b> — India vs USA vs Canada.</p>
+  <p>2026 self-pay prices · Local currency first, Indian rupees below.</p>
+  <div class="fx"><span>US $1 = ₹96</span><span>CAD $1 = ₹69</span><span>🥇 = best value</span></div>
+</header>
+
+<!-- INTRO -->
+<div class="intro">
+  <p><b>The one big idea:</b> A few <b>proven, low-cost tests</b> catch or prevent most treatable cancers. Expensive whole-body scans and multi-cancer blood tests sound impressive but are <b>unproven</b> and often cause false alarms. Do the basics; treat the rest as optional.</p>
+  <p><b>Frequency matters:</b> some tests are <span class="once">ONCE IN A LIFETIME</span>, some <span class="yr">EVERY YEAR</span>, some <span class="few">EVERY FEW YEARS</span>. This guide makes that clear for each.</p>
+  <p><b>And:</b> for the <i>same quality</i>, most tests cost a fraction in India versus the USA or Canada.</p>
+</div>
+
+<!-- WHAT CAN / CANNOT -->
+<h2>🔬 What can — and can't — be caught early</h2>
+<div class="two-col">
+  <div class="box good">
+    <h3>✅ Good early test exists</h3>
+    <ul>
+      <li><b>Colon / rectum</b> — colonoscopy</li>
+      <li><b>Prostate</b> — PSA blood test</li>
+      <li><b>Lung</b> — low-dose CT <i>(smokers)</i></li>
+      <li><b>Skin</b> &amp; <b>mouth / throat</b> — visual exam</li>
+      <li><b>Breast &amp; cervix</b> <i>(women)</i></li>
+      <li><b>Liver, stomach</b> <i>(high-risk only)</i></li>
+    </ul>
+  </div>
+  <div class="box bad">
+    <h3>⚠️ No reliable early test (yet)</h3>
+    <ul>
+      <li><b>Pancreas</b> · <b>Esophagus</b></li>
+      <li><b>Brain</b> · <b>Kidney</b> · <b>Bladder</b></li>
+      <li><b>Ovary</b> <i>(women)</i></li>
+      <li><b>Blood cancers</b> (leukemia, lymphoma)</li>
+      <li><b>Sarcomas</b> (rare)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- DO / MAYBE / AVOID -->
+<h2>🚦 Do · Optional · Avoid</h2>
+<div class="dodont">
+  <div class="dd do">
+    <h3>✅ DO (proven)</h3>
+    <ul>
+      <li>Colonoscopy from age 45</li>
+      <li>PSA discussion from ~50</li>
+      <li>Yearly checkup + blood panel</li>
+      <li>Skin &amp; mouth checks</li>
+      <li>Gene test once — if cancer runs in family</li>
+      <li>No smoking · healthy weight</li>
+    </ul>
+  </div>
+  <div class="dd maybe">
+    <h3>🟠 OPTIONAL (unproven)</h3>
+    <ul>
+      <li>Multi-cancer blood test (Galleri)</li>
+      <li>Whole-body MRI (one-time)</li>
+      <li>Best after 50 · never a replacement · expect false alarms</li>
+    </ul>
+  </div>
+  <div class="dd avoid">
+    <h3>🔴 AVOID (for screening)</h3>
+    <ul>
+      <li>PET scan / whole-body CT</li>
+      <li>Consumer DNA kits (23andMe) as your cancer test</li>
+      <li>Whole-body MRI every year</li>
+    </ul>
+  </div>
+</div>
+
+<!-- WHERE -->
+<h2>🏆 Where to get each test</h2>
+<div class="summary-grid">
+  <div class="flag in"><h3>🇮🇳 India — best for almost everything</h3><p>Colonoscopy, MRI, blood panels, PSA, skin exam — same accredited quality, 1/10th to 1/40th the price.</p></div>
+  <div class="flag us"><h3>🇺🇸 USA — best for 1 test</h3><p>The <b>DNA+RNA gene panel</b> (~$250 — better <i>and</i> cheaper than India).</p></div>
+  <div class="flag ca"><h3>🇨🇦 Canada — free only for residents</h3><p>Public system covers it (with waits). For cash payers, the priciest of the three.</p></div>
+</div>
+
+<!-- ACTION PLAN -->
+<h2>✅ Action plan — what, where, how often</h2>
+<div class="card" style="border-left:6px solid var(--india)">
+  <h3 class="india">🇮🇳 Get these in India</h3>
+  <table>
+    <tr><th>Test</th><th>How often</th><th>Where to go</th><th>Cost (₹)</th></tr>
+    <tr><td class="test-name">Colonoscopy</td><td><span class="few">EVERY 5–10 YRS</span></td><td><b>Apollo / Fortis / Manipal</b> — confirm sedation + polyp removal + biopsy included.</td><td class="cur">₹12,000–25,000</td></tr>
+    <tr><td class="test-name">Annual blood panel <span class="inr">incl. PSA + Vitamin D</span></td><td><span class="yr">EVERY YEAR</span></td><td><b>Apollo "Full Body Male-Advance"</b>, or <b>SRL / Metropolis</b>.</td><td class="cur">₹6,000–15,000</td></tr>
+    <tr><td class="test-name">Lipoprotein(a)</td><td><span class="once">ONCE</span></td><td><b>Dr Lal</b> / <b>Metropolis</b> (genetic — one test is enough for life).</td><td class="cur">₹600–1,350</td></tr>
+    <tr><td class="test-name">Skin / mole exam</td><td><span class="yr">EVERY YEAR</span></td><td>Board-certified <b>dermatologist</b> + dermoscopy.</td><td class="cur">₹500–1,500</td></tr>
+    <tr><td class="test-name">Whole-body MRI</td><td><span class="opt">OPTIONAL</span></td><td><b>Apollo / Fortis</b> (3 Tesla + radiologist).</td><td class="cur">₹16,000–35,000</td></tr>
+  </table>
+</div>
+
+<div class="card" style="border-left:6px solid var(--usa)">
+  <h3 class="usa">🇺🇸 Get this one test in the USA</h3>
+  <table>
+    <tr><th>Test</th><th>How often</th><th>Where to go</th><th>Cost</th></tr>
+    <tr><td class="test-name">Hereditary cancer gene panel <span class="inr">DNA + RNA</span></td>
+      <td><span class="once">ONCE</span></td>
+      <td><b>Invitae — "Multi-Cancer + RNA Panel"</b><br>🔗 <a href="https://www.invitae.com/providers/test-catalog/test-246508">invitae.com → test 246508</a><br><span class="inr">Needs a US ordering doctor (US trip or telehealth).</span></td>
+      <td class="cur">~$250<span class="inr">≈ ₹24,000</span></td></tr>
+  </table>
+  <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)"><b>Why USA:</b> no Indian lab offers DNA+RNA. <b>If US logistics are hard</b>, India's <b>MedGenome</b> or <b>Mapmygenome</b> panel (₹25,000, counseling included) is a fine DNA-only fallback.</p>
+</div>
+
+<div class="card" style="border-left:6px solid var(--canada)">
+  <h3 class="canada">🇨🇦 Canada — skip unless you're a resident</h3>
+  <p style="margin:0">Free for residents using the public system (with waits). For cash payers, nothing beats the India + USA plan above.</p>
+</div>
+
+<!-- FINAL COMBINED TOTAL -->
+<h2>💰 Your real-world total (India + USA combined)</h2>
+<p class="lead">The practical plan: do everything in India <b>except</b> the gene panel, which you get in the USA. Here's the combined cost in rupees — split by how often you pay it.</p>
+<div class="total-box">
+  <h3>🟣 One-time (pay once in your life)</h3>
+  <div class="total-row"><div>Gene panel — DNA+RNA <small>🇺🇸 USA · Invitae</small></div><div class="amt">₹24,000</div></div>
+  <div class="total-row"><div>Lipoprotein(a) <small>🇮🇳 India</small></div><div class="amt">₹1,000</div></div>
+  <div class="total-row"><div>First colonoscopy <small>🇮🇳 India</small></div><div class="amt">₹18,000</div></div>
+  <div class="total-row"><div><b>One-time total</b></div><div class="amt">≈ ₹43,000</div></div>
+</div>
+<div class="total-box" style="background:linear-gradient(135deg,#157a41,#1f9d55)">
+  <h3>🟢 Every year</h3>
+  <div class="total-row"><div>Annual blood panel (incl. PSA, Vitamin D) <small>🇮🇳 India</small></div><div class="amt">₹10,000</div></div>
+  <div class="total-row"><div>Skin / mole exam <small>🇮🇳 India</small></div><div class="amt">₹1,000</div></div>
+  <div class="total-row"><div><b>Yearly total</b></div><div class="amt">≈ ₹11,000 / yr</div></div>
+</div>
+<div class="card" style="border-left:6px solid var(--amber-bg)">
+  <p style="margin:0;font-size:14px"><b>Then on a longer cycle:</b> &nbsp;repeat <b>colonoscopy every 5–10 years</b> (₹12,000–25,000). &nbsp;<b>Optional extras</b> if you want them: whole-body MRI (₹16,000–35,000, one-time) or a multi-cancer blood test (yearly).</p>
+</div>
+
+<!-- FULL COMPARISON -->
+<h2>📊 Full price comparison (reference)</h2>
+<p class="lead">Gold row = best-value country. The "How often" column shows what repeats.</p>
+<table>
+  <tr><th>Test</th><th>How often</th><th>🇮🇳 India</th><th>🇺🇸 USA</th><th>🇨🇦 Canada</th><th>Best</th></tr>
+  <tr class="win"><td class="test-name">Colonoscopy</td><td><span class="few">5–10 yrs</span></td><td class="loc india">₹8,000–25,000</td><td class="loc usa">$1,250–2,750<span class="inr">≈ ₹1.2–2.6 L</span></td><td class="loc canada">$0*–2,500<span class="inr">≈ ₹1.1–1.7 L</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr><td class="test-name">Gene panel</td><td><span class="once">ONCE</span></td><td class="loc india">₹14,000–50,000<span class="inr">DNA-only</span></td><td class="loc usa">$249–250<span class="inr">≈ ₹24,000 DNA+RNA</span></td><td class="loc canada">$630–1,000<span class="inr">≈ ₹43–69k</span></td><td class="winner-cell usa">🥇 US</td></tr>
+  <tr class="win"><td class="test-name">Annual blood panel</td><td><span class="yr">YEARLY</span></td><td class="loc india">₹4,000–6,500</td><td class="loc usa">$135–499<span class="inr">≈ ₹13–48k</span></td><td class="loc canada">$3,500–5,000<span class="inr">≈ ₹2.4–3.5 L</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr class="win"><td class="test-name">PSA test</td><td><span class="yr">1–2 YRS</span></td><td class="loc india">₹400–1,000</td><td class="loc usa">$50–75<span class="inr">≈ ₹4,800–7,200</span></td><td class="loc canada">$35–50<span class="inr">≈ ₹2,400–3,450</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr class="win"><td class="test-name">Skin exam</td><td><span class="yr">YEARLY</span></td><td class="loc india">₹500–1,500</td><td class="loc usa">$120–400<span class="inr">≈ ₹11.5–38k</span></td><td class="loc canada">$0*–300<span class="inr">≈ ₹14–20k</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr class="win"><td class="test-name">Lipoprotein(a)</td><td><span class="once">ONCE</span></td><td class="loc india">₹550–1,350</td><td class="loc usa">$51<span class="inr">≈ ₹4,900</span></td><td class="loc canada">$20<span class="inr">≈ ₹1,380</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr><td class="test-name">Multi-cancer blood test<span class="inr">Galleri · unproven</span></td><td><span class="opt">OPTIONAL</span></td><td class="loc india">N/A<span class="inr">Trucheck ~₹30–50k</span></td><td class="loc usa">$799–949<span class="inr">≈ ₹76–91k</span></td><td class="loc canada">$2,099<span class="inr">≈ ₹1.45 L</span></td><td class="winner-cell usa">🥇 US</td></tr>
+  <tr class="win"><td class="test-name">Whole-body MRI</td><td><span class="opt">OPTIONAL</span></td><td class="loc india">₹15,000–40,000</td><td class="loc usa">$799–2,499<span class="inr">≈ ₹76k–2.4 L</span></td><td class="loc canada">$2,500–3,650<span class="inr">≈ ₹1.7–2.5 L</span></td><td class="winner-cell india">🥇 IN</td></tr>
+  <tr class="win"><td class="test-name">Low-dose CT chest<span class="inr">smokers only</span></td><td><span class="yr">YEARLY</span></td><td class="loc india">₹2,000–6,000</td><td class="loc usa">$99–250<span class="inr">≈ ₹9.5–24k</span></td><td class="loc canada">$0*–600<span class="inr">≈ ₹20–41k</span></td><td class="winner-cell india">🥇 IN</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--muted)">*Canada $0 = free only for <b>residents</b> meeting screening criteria, usually with waits. L = lakh.</p>
+
+<!-- BOTTOM LINE -->
+<div class="card" style="background:var(--green-bg);border:1px solid #cdebd9">
+  <p class="big" style="margin:0 0 6px">🎯 Bottom line</p>
+  <p style="margin:0">Do the <b>proven basics</b> — colonoscopy, yearly checkup, PSA, skin checks, and a <b>once-in-life</b> gene test if cancer runs in the family. Get them in <b>India</b> cheaply; buy the <b>DNA+RNA gene panel in the USA</b>. Whole-body MRI and multi-cancer blood tests are <b>optional</b>; <b>avoid</b> PET / whole-body CT for screening. <b>Real-world cost: about ₹43,000 one-time + ₹11,000 a year.</b></p>
+</div>
+
+<div class="disclaimer">
+  <b>Please note:</b> General educational information, <b>not</b> medical advice — the right tests and ages vary by person and family history; decide with a doctor. Prices are 2026 self-pay estimates and vary by city, hospital, and current offers — get a written quote. Conversions use US $1 = ₹96, CAD $1 = ₹69. For clinically important tests, choose accredited providers over the lowest price.
+</div>
+
+</div>
+</body>
+</html>
